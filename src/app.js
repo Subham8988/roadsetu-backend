@@ -10,7 +10,8 @@ import healthRoutes from "./modules/health/health.routes.js";
 
 import { notFoundHandler } from "./middlewares/not-found.middleware.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
-
+import authRoutes from "./modules/auth/auth.routes.js";
+import userRoutes from "./modules/users/user.routes.js";
 const app = express();
 
 // Security
@@ -46,6 +47,10 @@ app.use(
 
 // API routes
 app.use(`${env.API_PREFIX}/health`, healthRoutes);
+
+app.use(`${env.API_PREFIX}/auth`, authRoutes);  
+
+app.use(`${env.API_PREFIX}/users`, userRoutes);
 
 // 404 handler
 app.use(notFoundHandler);
